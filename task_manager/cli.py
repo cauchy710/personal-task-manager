@@ -9,9 +9,10 @@
 def main():
 
     while True:
-        print("\n个人任务管理菜单")
-        print("1-8. 功能待实现")
-        print("0. 退出")
+        print("\n ====  个人任务管理菜单  ====")
+        print("\t 1-8. 功能待实现")
+        print("\t 0. 退出")
+        print("==== \t \t====")
         choice=input("请按需输入0-8").strip()
         if choice=="0":
             print('您已经退出菜单')
