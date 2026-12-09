@@ -29,3 +29,33 @@ def delete_task(tasks:list[Task],task_id:int)->bool:
 def get_all_tasks(tasks:list[Task])->list[Task]:
     return tasks.copy()
 #我们希望 CLI 可以读取任务集合，但不希望调用者通过返回结果直接增删原始任务列表。
+
+# 1.4加入  更改优先级函数
+def move_task(
+        tasks:list[Task],
+        task_id:int,
+        direction:int
+) ->bool:
+    if direction not in [-1,1]:
+        return False
+    task = find_task(tasks, task_id)
+    if task is None:
+        return False
+    else:
+        idx = tasks.index(task)
+    #获取id对应的位置索引
+        idj=idx+direction
+        if idj < 0 or idj >= len(tasks):# 不合法动作
+            return False
+        else:
+            tasks[idx],tasks[idj] = tasks[idj],tasks[idx]
+            return True
+
+
+# 1.5加入 开发任务实现分类筛选
+def filter_by_category(
+        tasks:list[Task],
+        category:str
+) -> list[Task]:
+    return [task for task in tasks if task.category == category]
+# 这样允许返回空列表
