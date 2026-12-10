@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 .idea/
 .pytest_cache/
+
+# Notes are private by default; only this reviewed document is public.
+/note/*
+!/note/V1.0.md
